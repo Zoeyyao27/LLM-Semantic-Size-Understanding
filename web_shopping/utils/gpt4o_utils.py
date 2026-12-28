@@ -94,18 +94,10 @@ def single_infer(image_file, question,model_name="gpt-4o",
         try:
             json_data = response.json()
         except ValueError as e:
-            print(f"Invalid JSON: {e}")
-            print(response)
-            #randomly choose one from 4
-            answer= random.choice([1,2,3,4])
-            print(f"Random answer:{answer}")
-            return str(answer)
+            raise ValueError("Invalid JSON response from the model API") from e
  
     else:
-        print("Empty response received.")
-        answer= random.choice([1,2,3,4])
-        print(f"Random answer:{answer}")
-        return str(answer)
+        raise ValueError("Empty response received from the model API")
 
     answer=response.json()["choices"][0]["message"]["content"]
     return answer

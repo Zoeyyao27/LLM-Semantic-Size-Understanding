@@ -172,7 +172,7 @@ def extract_answer(input,text):
 
             print("No answer found in the text",text,choices_dict)
             #assert False
-            return random.choice(['A', 'B', 'C']), 0
+            raise ValueError(f"Could not parse an answer from model output: {text!r}")
         
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

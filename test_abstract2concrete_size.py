@@ -357,7 +357,7 @@ def extract_answer(text,if_add_q_a=True):
             
             print("No answer found in the text",text,choices_dict)
             #assert False
-            return random.choice(['A', 'B', 'C']), 0
+            raise ValueError(f"Could not parse an answer from model output: {text!r}")
     
 def generate_predictions(model, dataloader,tokenizer,if_add_q_a=True):
     model.eval()  

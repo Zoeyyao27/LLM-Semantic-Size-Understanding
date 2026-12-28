@@ -30,12 +30,7 @@ def clean_result(result):
                 result = i
                 break
         else:
-            print(f"no result found in {result}")
-            result = random.choice([1, 2, 3, 4])
-            ##GLOBAL VARIABLE FAILED
-            global FAILED
-            FAILED+=1
-            print(f"randomly choose one: {result}")
+            raise ValueError(f"Could not parse a shopping answer: {result!r}")
     return result
 
 
@@ -179,10 +174,7 @@ if __name__ == "__main__":
     chosen_key_dict={}
     for i in final_results:
         if final_results[i]-1 not in [0,1,2,3]:
-            print(f"final_results[{i}]:{final_results[i]}")
-            print(f"total_label[{i}]:{total_label[str(i)]}")
-            #ramdomly choose one
-            final_results[i]=random.choice([1,2,3,4])
+            raise ValueError(f"Invalid shopping answer for product {i}: {final_results[i]!r}")
             
         chosen_keys.append(total_label[str(i)]["label"][final_results[i]-1])  #label in the picture start from 1
         chosen_key_dict[i]=total_label[str(i)]["label"][final_results[i]-1]
