@@ -30,6 +30,13 @@ data/abstract2concrete
 data/abstract2concrete_extend
 ```
 
+The final extended stimulus tables used for the paper's metaphor task are:
+
+- [Size-matched stimuli](data/abstract2concrete_extend/size_match_triplets_expand_updated.csv)
+- [Size-varying stimuli](data/abstract2concrete_extend/size_vary_triplets_expand_updated.csv)
+
+Each table contains 128 stimulus rows, with a big and a small abstract target per row (512 questions across both tables). The current tables contain 65 distinct abstract word pairs (130 words); the size-varying table contains 90 distinct big and 92 distinct small concrete endpoint words. These distinct-word counts differ from the counts reported in the paper. The probing code deduplicates words before splitting; the exact word lists used for the original Table III runs have not yet been verified.
+
 Run External Exploration
 
 ```
